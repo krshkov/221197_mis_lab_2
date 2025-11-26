@@ -12,19 +12,36 @@ class MealGridItem extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Card(
-        clipBehavior: Clip.hardEdge,
+        margin: const EdgeInsets.all(6),
+        color: Colors.grey.shade200,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(child: Image.network(meal.thumbnail, fit: BoxFit.cover)),
+            ClipRRect(
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
+              child: Image.network(
+                meal.thumbnail,
+                height: 90,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
             Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
               child: Text(
                 meal.name,
-                maxLines: 2,
+                maxLines: 1,
                 overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            )
+            ),
           ],
         ),
       ),

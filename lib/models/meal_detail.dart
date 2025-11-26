@@ -16,14 +16,14 @@ class MealDetail {
   });
 
   factory MealDetail.fromJson(Map<String, dynamic> json) {
-    final ingList = <String>[];
+    final list = <String>[];
 
     for (int i = 1; i <= 20; i++) {
-      final ingredient = json['strIngredient$i'];
-      final measure = json['strMeasure$i'];
+      final ing = json['strIngredient$i'];
+      final meas = json['strMeasure$i'];
 
-      if (ingredient != null && ingredient.toString().trim().isNotEmpty) {
-        ingList.add('${measure ?? ''} $ingredient'.trim());
+      if (ing != null && ing.toString().trim().isNotEmpty) {
+        list.add('${meas ?? ''} $ing'.trim());
       }
     }
 
@@ -33,7 +33,7 @@ class MealDetail {
       thumbnail: json['strMealThumb'],
       instructions: json['strInstructions'] ?? '',
       youtube: json['strYoutube'],
-      ingredients: ingList,
+      ingredients: list,
     );
   }
 }

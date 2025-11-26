@@ -33,41 +33,46 @@ class _MealsByCategoryScreenState extends State<MealsByCategoryScreen> {
     search = q;
     if (q.isEmpty) return load();
 
-    final results = await ApiService.searchMeals(q);
-    setState(() {
-      meals = results
-          .where((m) => true) // TheMealDB does not filter by category automatically
-          .toList();
-    });
+    final res = await ApiService.searchMeals(q);
+    setState(() => meals = res);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.grey.shade300,
       appBar: AppBar(
         title: Text(widget.category.name),
+        backgroundColor: Colors.black,
+        centerTitle: true,
+        foregroundColor: Colors.white,
       ),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
             child: TextField(
-              decoration: const InputDecoration(
-                hintText: 'Search meals',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.search),
+              decoration: InputDecoration(
+                hintText: 'Search meals...',
+                filled: true,
+                fillColor: Colors.white,
+                prefixIcon: const Icon(Icons.search),
+                contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
               onChanged: searchMeals,
             ),
           ),
           Expanded(
             child: GridView.builder(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(10),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: .8,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
+                crossAxisCount: 3,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 0.75,
               ),
               itemCount: meals.length,
               itemBuilder: (_, i) {

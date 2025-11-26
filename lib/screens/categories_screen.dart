@@ -35,10 +35,15 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Meal Categories'),
+        backgroundColor: Colors.black,
+        centerTitle: true,
+        title: const Text(
+          'Meal Categories',
+          style: TextStyle(color: Colors.white),
+        ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.shuffle),
+            icon: const Icon(Icons.shuffle, color: Colors.white),
             onPressed: () async {
               final meal = await ApiService.getRandomMeal();
               Navigator.push(
@@ -51,15 +56,21 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           ),
         ],
       ),
+      backgroundColor: Colors.grey.shade300,
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
             child: TextField(
-              decoration: const InputDecoration(
-                hintText: 'Search categories',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.search),
+              decoration: InputDecoration(
+                hintText: 'Search categories...',
+                filled: true,
+                fillColor: Colors.white,
+                prefixIcon: const Icon(Icons.search),
+                contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
               onChanged: (v) => setState(() => search = v),
             ),

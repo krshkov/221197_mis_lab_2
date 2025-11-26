@@ -40,25 +40,74 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(meal!.name)),
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text(meal!.name),
+      ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.network(meal!.thumbnail),
-            const SizedBox(height: 16),
-            Text('Ingredients', style: Theme.of(context).textTheme.titleLarge),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Image.network(meal!.thumbnail),
+            ),
+            const SizedBox(height: 20),
+
+            Text(
+              meal!.name,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 20),
+            const Text(
+              'Ingredients',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             const SizedBox(height: 8),
-            ...meal!.ingredients.map((e) => Text('• $e')),
-            const SizedBox(height: 16),
-            Text('Instructions', style: Theme.of(context).textTheme.titleLarge),
+
+            ...meal!.ingredients.map(
+              (i) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Text('• $i'),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+            const Text(
+              'Instructions',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             const SizedBox(height: 8),
-            Text(meal!.instructions),
+            Text(
+              meal!.instructions,
+              textAlign: TextAlign.justify,
+            ),
+
             if (meal!.youtube != null) ...[
-              const SizedBox(height: 16),
-              Text('YouTube:', style: Theme.of(context).textTheme.titleLarge),
-              SelectableText(meal!.youtube!),
+              const SizedBox(height: 20),
+              const Text(
+                'YouTube',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              SelectableText(
+                meal!.youtube!,
+                style: const TextStyle(
+                  color: Colors.blue,
+                  decoration: TextDecoration.underline,
+                ),
+              ),
             ]
           ],
         ),
