@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/meal_detail.dart';
 import '../services/api_service.dart';
+import '../services/favorites_service.dart';
+import '../models/meal_summary.dart';
 
 class MealDetailScreen extends StatefulWidget {
   final MealDetail? meal;
@@ -43,6 +45,35 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
       appBar: AppBar(
         centerTitle: true,
         title: Text(meal!.name),
+        actions: [
+          FutureBuilder<bool>(
+            future: FavoritesService.isFavorite(meal!.id),
+            builder: (context, snapshot) {
+              final isFav = snapshot.data ?? false;
+
+              return IconButton(
+                icon: Icon(
+                  isFav ? Icons.favorite : Icons.favorite_border,
+                  color: isFav ? Colors.red : Colors.white,
+                ),
+                onPressed: () async {
+                  if (isFav) {
+                    await FavoritesService.removeFavorite(meal!.id);
+                  } else {
+                    await FavoritesService.addFavorite(
+                      MealSummary(
+                        id: meal!.id,
+                        name: meal!.name,
+                        thumbnail: meal!.thumbnail,
+                      ),
+                    );
+                  }
+                  setState(() {});
+                },
+              );
+            },
+          )
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
